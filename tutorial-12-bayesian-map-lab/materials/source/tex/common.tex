@@ -1,0 +1,31 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,enumitem,xurl,xcolor,needspace}
+\usepackage[colorlinks=true,linkcolor=black,urlcolor=blue!55!black]{hyperref}
+\hypersetup{pdfauthor={Luca Scharr},pdftitle={\doctitle}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.45em}
+\setlist{leftmargin=*,itemsep=0.15em,topsep=0.15em}
+\emergencystretch=2em
+\newcommand{\laburl}{https://sosekie.github.io/Unibe-CVG-CV-Interactive-Labs/tutorial-12/}
+\newcommand{\lablink}[2]{\href{\laburl\##1}{#2}}
+\newcommand{\questionstart}{\par\noindent\begin{minipage}{\linewidth}}
+\newcommand{\questionend}{\end{minipage}\par\medskip}
+\begin{document}
+\begin{center}
+{\Large\bfseries \doctitle}\\[2mm]
+Luca Scharr\\
+Computer Vision 2026\\
+University of Bern\\[1mm]
+Interactive lab: \href{\laburl}{Open Tutorial 12}
+\end{center}
+\ifsolutions
+Each question is repeated before its worked answer.
+\else
+Explain your reasoning and state your assumptions.
+Use the interactive tutorial to check your predictions.
+\fi
+\input{\bodyfile}
+\end{document}

@@ -19,3 +19,8 @@ npm-debug.log*
 !tutorial-10-images-to-3d-lab/dist/**
 tutorial-10-images-to-3d-lab/materials/source/.build/
 tutorial-10-images-to-3d-lab/out/
+
+# Tutorial 12 browser source and generated export.
+!tutorial-12-bayesian-map-lab/dist/
+!tutorial-12-bayesian-map-lab/dist/**
+tutorial-12-bayesian-map-lab/out/

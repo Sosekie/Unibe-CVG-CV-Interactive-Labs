@@ -1,0 +1,103 @@
+\section*{1. Identify the data and the unknown}
+The same pixel gives readings $1$, $1.5$, and $2$.
+Write a measurement model with a fixed unknown clean intensity.
+If the clean intensity is $1.5$, what are the three errors?
+Can you recover the clean intensity exactly from these readings?
+\ifsolutions
+
+\textbf{Solution.}
+Write $x_i=y+\varepsilon_i$, where the $x_i$ are the readings and one clean intensity $y$ is shared by all three.
+At $y=1.5$, subtract it from each reading to obtain errors $(-0.5,0,0.5)$.
+Other choices of $y$ explain the same readings with different errors.
+Averaging independent, zero-mean errors reduces the variance of the estimate, and a finite average can still differ from $y$.
+\fi
+
+\section*{2. Compare two explanations for one reading}
+A sensor returns $x=1.5$ with additive Gaussian noise $\varepsilon\sim\mathcal N(0,\sigma^2)$ and $\sigma=0.5$.
+Which candidate, $y=1$ or $y=1.5$, has higher likelihood, and by what factor?
+\ifsolutions
+
+\textbf{Solution.}
+The residuals $x-y$ are $0.5$ at $y=1$ and zero at $y=1.5$.
+The common Gaussian normalising factor cancels, giving
+\[
+\frac{L(1)}{L(1.5)}=\exp\left(-\frac{0.5^2}{2(0.5)^2}\right)=e^{-1/2}\approx0.607.
+\]
+The reading has about $1.65$ times higher likelihood under $y=1.5$.
+\fi
+
+\section*{3. Write a joint likelihood and find the ML estimate}
+Three readings of the same pixel are $x=(1,1.5,2)$.
+Assume $x_i=y+\varepsilon_i$, where the errors are independent draws from $\mathcal N(0,0.5^2)$.
+Compare the likelihoods at $y=1$ and $y=1.5$, then derive the maximum likelihood estimate.
+\ifsolutions
+
+\textbf{Solution.}
+Independence gives a product of Gaussian densities evaluated at the residuals.
+With $\sigma=0.5$, that product is
+\[
+L(y)=\prod_{i=1}^3 f_\varepsilon(x_i-y)
+=(\sqrt{2\pi}\,\sigma)^{-3}\exp\left(-\frac{\sum_{i=1}^3(x_i-y)^2}{2\sigma^2}\right).
+\]
+The squared residual sums are $1.25$ at $y=1$ and $0.5$ at $y=1.5$, giving $L(1)/L(1.5)=e^{-1.5}\approx0.223$.
+Taking the negative log gives a positive multiple of $\sum_i(x_i-y)^2$ plus a constant.
+The derivative of the sum is $2\sum_i(y-x_i)$ and the second derivative is $6$, so the unique minimum is $\hat y_{\mathrm{ML}}=\bar x=1.5$.
+With independent Laplace noise at a common scale, the negative log instead gives a sum of absolute residuals, minimised at a sample median.
+\fi
+
+\section*{4. Derive the posterior from Bayes' rule}
+Use the same readings $D=(1,1.5,2)$ and noise assumptions from Exercise 3.
+Let the prior be $Y\sim\mathcal N(0,1)$.
+Find the posterior mean and variance and explain the role of $p(D)$.
+\ifsolutions
+
+\textbf{Solution.}
+Bayes' rule gives $p(y\mid D)=p(D\mid y)p(y)/p(D)$.
+Since $p(D)$ is constant in $y$, the shape is determined by the product of likelihood and prior.
+The likelihood contributes $2\sum_i(x_i-y)^2$ to the negative log and the prior contributes $y^2/2$.
+The readings sum to $4.5$ and their squares sum to $29/4$, so
+\begin{align*}
+\sum_i(x_i-y)^2 &= 3y^2-9y+29/4,\\
+2\sum_i(x_i-y)^2+y^2/2 &= (13/2)y^2-18y+29/2\\
+&= (13/2)(y-18/13)^2+53/26.
+\end{align*}
+Matching the quadratic to $(y-\mu)^2/(2v)$ gives mean $\mu=18/13$ and variance $v=1/13$.
+The evidence $p(D)=\int p(D\mid t)p(t)\,dt$ normalises the product so the posterior density integrates to one.
+\fi
+
+\section*{5. Build the MAP objective and solve it}
+Use the same readings, noise model, and prior as in Exercise 4.
+Derive a MAP estimate from Bayes' rule without first normalising the posterior.
+Compare it with the ML estimate.
+\ifsolutions
+
+\textbf{Solution.}
+The evidence is constant in $y$, so maximising the posterior is equivalent to maximising $p(D\mid y)p(y)$.
+Taking the negative log gives the objective $E(y)=2\sum_i(x_i-y)^2+y^2/2$ up to terms independent of $y$.
+Its derivative is $E'(y)=4(3y-4.5)+y=13y-18$ and its second derivative is $13$.
+The unique minimiser is $\hat y_{\mathrm{MAP}}=18/13\approx1.385$.
+The zero-mean prior pulls the estimate towards zero from the ML estimate $1.5$.
+The posterior mean and mode coincide here because the posterior is Gaussian.
+\fi
+
+\section*{6. Derive a reconstruction objective with TV}
+Let $x=(0,2)$ with independent Gaussian noise of variance $\sigma^2$.
+Use a total-variation penalty of strength $\beta$ in the negative log prior.
+Derive the objective and rescale it to have data term $\tfrac12\sum_i(x_i-y_i)^2$.
+For a rescaled TV weight $\lambda=1$, which candidate has lower energy, $(0,2)$ or $(1,1)$?
+\ifsolutions
+
+\textbf{Solution.}
+Here each pixel has its own unknown $y_i$.
+The negative log posterior is, up to an additive constant,
+\[
+\frac{1}{2\sigma^2}\sum_i(x_i-y_i)^2+\beta|y_2-y_1|.
+\]
+Multiplying by $\sigma^2$ gives $\tfrac12\sum_i(x_i-y_i)^2+\lambda|y_2-y_1|$ with $\lambda=\sigma^2\beta$.
+At $\lambda=1$, $(0,2)$ has data cost zero and TV cost $2$, while $(1,1)$ has data cost $1$ and TV cost zero.
+Thus $(1,1)$ is the lower-energy candidate of the two.
+
+To see why TV can preserve an edge, compare one jump of $1$ with a ramp consisting of four increments of $1/4$.
+Both have TV $1$, while their sums of squared differences are $1$ and $1/4$ respectively.
+The squared penalty rewards spreading the transition, while the data term can help TV retain a sharp jump.
+\fi

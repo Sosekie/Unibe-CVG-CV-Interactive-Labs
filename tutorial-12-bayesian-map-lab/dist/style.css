@@ -1,0 +1,56 @@
+.tutorial-nav{display:grid;grid-template-columns:1fr 1fr;gap:1px;margin-bottom:.8rem;background:#cadfea}.tutorial-nav button{text-align:left;background:#f6fafc;color:#54728a;border:0;border-bottom:3px solid transparent;min-height:74px}.tutorial-nav button strong{display:block;font-size:1.05rem;color:#183f59}.tutorial-nav button[aria-current=true]{background:white;border-bottom-color:#1989b3}.material-links{display:flex;gap:.75rem;flex-wrap:wrap;margin-bottom:1rem}.material-links a{background:white;border:1px solid #c5dce8;padding:.5rem .8rem;text-decoration:none;font-weight:bold}.section-head{display:block}.section-head>div{max-width:900px}.section-head h2{font-size:clamp(1.8rem,3vw,2.2rem)}.panel h3{font-size:1rem}.plots{display:grid;grid-template-columns:1fr 1fr;gap:1rem}.plot-card{border:1px solid #d4e4ed;padding:1rem;background:#fff;min-width:0}.plot-card h3{margin-bottom:.6rem}.plot{display:block;width:100%;height:auto;background:#f6fafc;border:1px solid #e0ebf1}.plot text{font-family:Arial,Helvetica,sans-serif}.plot-card p{font-size:.86rem;color:#55758b;margin:.5rem 0 0}.value-row{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid #d0e1eb;margin-top:1rem}.value-row div{padding:.7rem;border-right:1px solid #d0e1eb}.value-row div:last-child{border:0}.value-row span{display:block;font-size:.8rem;color:#55758b}.value-row strong{font-family:monospace;font-size:1.15rem;color:#164d6b}.controls select{width:100%;padding:.5rem;border:1px solid #bad3e1;background:white;color:#17364e}.controls .check-label{display:flex;gap:.5rem;align-items:center}.solution{background:#f3f8fb;border:1px solid #d0e3ed;margin-top:1rem;padding:1rem}.solution summary{color:#116b96;cursor:pointer;font-weight:bold}.solution p:last-child{margin-bottom:0}.math{font-family:Georgia,serif;font-size:1.08rem;padding:.8rem;background:#f2f8fb;border-left:3px solid #79b8d0;overflow-wrap:anywhere}.action-list{line-height:1.7;padding-left:1.3rem;color:#345d76}.key{display:flex;gap:1rem;flex-wrap:wrap;font-size:.83rem;color:#48697f}.key span:before{content:'';width:14px;height:3px;display:inline-block;vertical-align:middle;margin-right:.35rem;background:var(--c)}.insight{border-left:3px solid #e3a05c;padding:.8rem 1rem;background:#fff9f2;color:#655549;margin-top:1rem}.stacked{display:grid;gap:1rem}.math sup,.math sub{font-size:.75em}.choice-note{color:#476c84;font-size:.88rem}.plots svg .axis{stroke:#aec8d8}.plots svg .grid{stroke:#e0ebf1}.step-state{background:#e8f4fa;padding:.6rem .8rem;color:#1d5874;font-weight:bold}.tutorial-nav button:focus-visible,.material-links a:focus-visible{outline:3px solid #ff9c42}@media(max-width:850px){.plots{grid-template-columns:1fr}.controls{display:block}}@media(max-width:600px){.value-row{grid-template-columns:1fr}.value-row div{border-right:0;border-bottom:1px solid #d0e1eb}.tutorial-nav button{font-size:.85rem}.tutorial-nav button strong{font-size:.9rem}.lab{grid-template-columns:1fr}.plots{grid-template-columns:1fr}}
+
+button:disabled{opacity:.5;cursor:not-allowed}
+
+#nav[data-count="5"]{grid-template-columns:repeat(5,minmax(0,1fr))}
+#nav[data-count="5"] button{padding:.8rem;font-size:.86rem}
+@media(max-width:800px){#nav[data-count="5"]{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:480px){#nav[data-count="5"]{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.position-extension{margin-top:1.5rem;padding:1.2rem;border:1px solid #cddfea;background:#f6fafc}
+.position-extension>summary{cursor:pointer;font-weight:700;color:#126b94}
+.position-extension>.lab{margin:1rem 0}.position-explanation{max-width:75ch}.position-explanation h3{margin-top:1.2rem}
+
+.likelihood-values caption{padding:.7rem 0 .4rem;text-align:left;font-weight:700}
+.plot .axis{stroke:#aec8d8}
+
+.lesson-model{max-width:84ch;margin-bottom:1.3rem}
+.bayes-terms{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.8rem;margin:1rem 0}
+.bayes-terms div{border-left:2px solid #b6d3e2;padding:.35rem .75rem}
+.bayes-terms dt{font-weight:700;color:#164d6b}
+.bayes-terms dd{margin:.2rem 0 0}
+.class-exercises{display:grid;gap:.85rem;margin-bottom:1.5rem;padding:1rem;background:#eef6fa;border:1px solid #cde0eb;border-left:3px solid #2588ae}
+.class-exercises>h3{margin:0;color:#164d6b}
+.class-exercise{min-width:0;background:#fff;border:1px solid #d4e4ed;padding:1rem}
+.class-exercise h4{margin:0 0 .35rem;font-size:1.1rem}
+.class-exercise p{margin:.35rem 0 .6rem}
+.exercise-approach{color:#49677c}
+.exercise-approach strong{margin-right:.4rem;color:#164d6b}
+.class-exercise summary{cursor:pointer;color:#126b94;font-weight:700}
+.class-exercise ol{padding-left:1.3rem;margin:.6rem 0 .2rem}
+.class-exercise li+li{margin-top:.35rem}
+.exercise-plot{margin-top:.8rem}
+@media(max-width:680px){.bayes-terms{grid-template-columns:1fr;gap:.35rem}}
+
+[data-experiment="posterior"] {
+  --noise-color: #945824;
+  --prior-color: #675087;
+  --reading-color: #236447;
+  --posterior-color: #126d8d;
+}
+.param-noise,
+[data-experiment="posterior"] .controls label:has(#sigma) :is(span, output) {
+  color: var(--noise-color);
+}
+.param-prior,
+[data-experiment="posterior"] .controls label:has(#tau) :is(span, output) {
+  color: var(--prior-color);
+}
+.param-data,
+[data-experiment="posterior"] .controls label:has(:is(#evidence-source, #evidence-scope)) :is(span, select) {
+  color: var(--reading-color);
+}
+.param-result { color: var(--posterior-color); }
+[data-experiment="posterior"] :is(.param-noise, .param-prior, .param-data, .param-result) { font-weight: 700; }
+[data-experiment="posterior"] #sigma { accent-color: var(--noise-color); }
+[data-experiment="posterior"] #tau { accent-color: var(--prior-color); }
