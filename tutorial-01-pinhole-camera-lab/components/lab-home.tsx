@@ -1,5 +1,9 @@
 "use client";
 
+import { CodeQuiz } from '@/components/code-quiz';
+import { PythonWalkthroughs, type CodeTrace, type WalkthroughExample } from '@/components/code-walkthrough';
+import { quizTasks } from '@/lib/code-quiz';
+import walkthroughTrace from '@/lib/code-walkthroughs/project-cube.json';
 import Image from "next/image";
 import { useMemo, useState } from "react";
 import { Input } from "@/components/ui/input";
@@ -18,6 +22,21 @@ import {
   intrinsicMatrix,
   principalOffsetLimit,
 } from "@/lib/pinhole-geometry";
+
+const examples = [
+  {
+    label: 'Project a cube',
+    description: 'Use the lab’s default camera and the tutorial’s forward-image convention. Compare the same 170 mm edge at two depths, as in worksheet Q5.',
+    fileName: 'project_cube.py',
+    trace: walkthroughTrace as unknown as CodeTrace,
+    plots: {
+      pixels: {
+        title: 'Projected cube corners',
+        xy: { xLabel: 'u (pixels)', yLabel: 'v (pixels)', yDown: true, series: [{ label: 'Corners', column: 1, mode: 'points' }] },
+      },
+    },
+  },
+] satisfies readonly WalkthroughExample[];
 
 type RangeControlProps = {
   label: string;
@@ -325,6 +344,10 @@ export default function Home() {
             </article>
           </div>
         </section>
+      </div>
+      <div className="python-practice">
+        <PythonWalkthroughs examples={examples} />
+        <CodeQuiz tasks={quizTasks} />
       </div>
       <QuestionsSection />
       <footer className="lab-footer">

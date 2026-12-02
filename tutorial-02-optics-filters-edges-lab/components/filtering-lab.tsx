@@ -1,5 +1,9 @@
 'use client';
 
+import { CodeQuiz } from '@/components/code-quiz';
+import { PythonWalkthroughs, type CodeTrace, type WalkthroughExample } from '@/components/code-walkthrough';
+import { quizTasks } from '@/lib/code-quiz';
+import walkthroughTrace from '@/lib/code-walkthroughs/filter-and-detect.json';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { ChevronDown, ChevronUp, Dices, Grid3X3, ScanSearch } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -7,6 +11,20 @@ import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/component
 import { NativeSelect, NativeSelectOption } from '@/components/ui/native-select';
 import { RangeControl } from '@/components/range-control';
 import { addNoise, convolveRow, filterPixels, type FilterKind, type NoiseKind } from '@/lib/image-processing';
+
+const examples = [
+  {
+    label: 'Filter a signal and an image',
+    description: 'Convolve the worksheet’s middle row with its three-tap kernel. Then smooth a noisy step edge and measure its gradient with Sobel masks.',
+    fileName: 'filter_and_detect.py',
+    trace: walkthroughTrace as unknown as CodeTrace,
+    plots: {
+      image: { title: 'Input image', range: [0, 1] },
+      smoothed: { title: 'After Gaussian smoothing', range: [0, 1] },
+      magnitude: { title: 'Sobel gradient magnitude', range: [0, .5] },
+    },
+  },
+] satisfies readonly WalkthroughExample[];
 
 const canvasSize = 176;
 const inputMatrix = [
@@ -162,6 +180,8 @@ export function FilteringLab() {
           </div>
         </CollapsibleContent>
       </Collapsible>
+      <PythonWalkthroughs examples={examples} />
+      <CodeQuiz tasks={quizTasks} />
     </section>
   );
 }

@@ -1,6 +1,6 @@
 import numpy as np
 
-s1 = np.array([0, 0, 1])                  # light from straight above
+s1 = np.array([0., 0., 1.])                  # light from straight above
 s2 = np.array([1, 0, 1]) / np.sqrt(2)     # light tilted towards +x
 s3 = np.array([0, 1, 1]) / np.sqrt(2)     # light tilted towards +y
 S = np.stack([s1, s2, s3])                # one light direction per row

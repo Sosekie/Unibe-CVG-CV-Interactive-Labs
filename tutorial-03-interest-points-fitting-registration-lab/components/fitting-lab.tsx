@@ -1,5 +1,10 @@
 'use client';
 
+import { CodeQuiz } from '@/components/code-quiz';
+import { PythonWalkthroughs, type CodeTrace, type WalkthroughExample } from '@/components/code-walkthrough';
+import { quizTasks } from '@/lib/code-quiz';
+import walkthroughTrace from '@/lib/code-walkthroughs/worksheet-line.json';
+import noisyTrace from '@/lib/code-walkthroughs/noisy-line.json';
 import { useMemo, useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -29,6 +34,43 @@ export function FittingLab() {
   const ols = useMemo(() => ordinaryLeastSquares(points), [points]);
   const tls = useMemo(() => totalLeastSquares(points), [points]);
   const plane = useMemo(() => prewittPlane(patch), [patch]);
+
+const examples = [
+  {
+    label: 'Worksheet points',
+    description: 'Use the three worksheet points to build and solve the normal equations for the slope and intercept.',
+    fileName: 'worksheet_line.py',
+    trace: walkthroughTrace as unknown as CodeTrace,
+    plots: {
+      fit_plot: {
+        title: 'Worksheet points and fitted line',
+        xy: {
+          xLabel: 'x', yLabel: 'y',
+          series: [{ label: 'Worksheet points', column: 1, mode: 'points' }, { label: 'Least squares', column: 2, mode: 'line' }],
+        },
+      },
+    },
+  },
+  {
+    label: 'Noise and outliers',
+    description: 'Repeat the vertical least-squares fit on noisy samples and see how two outliers pull the result away from the worksheet line.',
+    fileName: 'noisy_line.py',
+    trace: noisyTrace as unknown as CodeTrace,
+    plots: {
+      fit_plot: {
+        title: 'Noisy samples and fitted line',
+        xy: {
+          xLabel: 'x', yLabel: 'y',
+          series: [
+            { label: 'Measured points', column: 1, mode: 'points' },
+            { label: 'Least squares', column: 2, mode: 'line' },
+            { label: 'Worksheet line', column: 3, mode: 'line' },
+          ],
+        },
+      },
+    },
+  },
+] satisfies readonly WalkthroughExample[];
 
   const mapX = (x: number) => 325 + x * chartScale;
   const mapY = (y: number) => 190 - y * chartScale;
@@ -87,6 +129,8 @@ export function FittingLab() {
           <div className="prewitt-masks"><code>Mₓ = [-1 0 1; -1 0 1; -1 0 1]</code><code>Mᵧ = [1 1 1; 0 0 0; -1 -1 -1]</code></div>
         </div>
       </details>
+      <PythonWalkthroughs examples={examples} />
+      <CodeQuiz tasks={quizTasks} />
     </section>
   );
 }
