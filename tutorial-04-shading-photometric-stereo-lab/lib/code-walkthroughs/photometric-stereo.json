@@ -1,0 +1,292 @@
+{
+ "source": [
+  "import numpy as np",
+  "",
+  "s1 = np.array([0, 0, 1])                  # light from straight above",
+  "s2 = np.array([1, 0, 1]) / np.sqrt(2)     # light tilted towards +x",
+  "s3 = np.array([0, 1, 1]) / np.sqrt(2)     # light tilted towards +y",
+  "S = np.stack([s1, s2, s3])                # one light direction per row",
+  "I = np.array([1/5, 3*np.sqrt(2)/10, 3*np.sqrt(2)/10])  # measured brightness",
+  "",
+  "g = np.linalg.solve(S, I)                 # solve S g = I, where g = rho * n",
+  "rho = np.linalg.norm(g)                   # albedo: the length of g",
+  "n = g / rho                               # unit normal: the direction of g",
+  "print(\"rho =\", round(rho, 3))",
+  "print(\"n =\", np.round(n, 3))"
+ ],
+ "steps": [
+  {
+   "line": 1,
+   "variables": {},
+   "output": ""
+  },
+  {
+   "line": 3,
+   "variables": {
+    "s1": {
+     "value": "[0, 0, 1]",
+     "type": "array (3,)"
+    }
+   },
+   "output": ""
+  },
+  {
+   "line": 4,
+   "variables": {
+    "s1": {
+     "value": "[0, 0, 1]",
+     "type": "array (3,)"
+    },
+    "s2": {
+     "value": "[0.707, 0, 0.707]",
+     "type": "array (3,)"
+    }
+   },
+   "output": ""
+  },
+  {
+   "line": 5,
+   "variables": {
+    "s1": {
+     "value": "[0, 0, 1]",
+     "type": "array (3,)"
+    },
+    "s2": {
+     "value": "[0.707, 0, 0.707]",
+     "type": "array (3,)"
+    },
+    "s3": {
+     "value": "[0, 0.707, 0.707]",
+     "type": "array (3,)"
+    }
+   },
+   "output": ""
+  },
+  {
+   "line": 6,
+   "variables": {
+    "s1": {
+     "value": "[0, 0, 1]",
+     "type": "array (3,)"
+    },
+    "s2": {
+     "value": "[0.707, 0, 0.707]",
+     "type": "array (3,)"
+    },
+    "s3": {
+     "value": "[0, 0.707, 0.707]",
+     "type": "array (3,)"
+    },
+    "S": {
+     "value": "[[0, 0, 1],\n [0.707, 0, 0.707],\n [0, 0.707, 0.707]]",
+     "type": "array (3, 3)"
+    }
+   },
+   "output": ""
+  },
+  {
+   "line": 7,
+   "variables": {
+    "s1": {
+     "value": "[0, 0, 1]",
+     "type": "array (3,)"
+    },
+    "s2": {
+     "value": "[0.707, 0, 0.707]",
+     "type": "array (3,)"
+    },
+    "s3": {
+     "value": "[0, 0.707, 0.707]",
+     "type": "array (3,)"
+    },
+    "S": {
+     "value": "[[0, 0, 1],\n [0.707, 0, 0.707],\n [0, 0.707, 0.707]]",
+     "type": "array (3, 3)"
+    },
+    "I": {
+     "value": "[0.2, 0.424, 0.424]",
+     "type": "array (3,)"
+    }
+   },
+   "output": ""
+  },
+  {
+   "line": 9,
+   "variables": {
+    "s1": {
+     "value": "[0, 0, 1]",
+     "type": "array (3,)"
+    },
+    "s2": {
+     "value": "[0.707, 0, 0.707]",
+     "type": "array (3,)"
+    },
+    "s3": {
+     "value": "[0, 0.707, 0.707]",
+     "type": "array (3,)"
+    },
+    "S": {
+     "value": "[[0, 0, 1],\n [0.707, 0, 0.707],\n [0, 0.707, 0.707]]",
+     "type": "array (3, 3)"
+    },
+    "I": {
+     "value": "[0.2, 0.424, 0.424]",
+     "type": "array (3,)"
+    },
+    "g": {
+     "value": "[0.4, 0.4, 0.2]",
+     "type": "array (3,)"
+    }
+   },
+   "output": ""
+  },
+  {
+   "line": 10,
+   "variables": {
+    "s1": {
+     "value": "[0, 0, 1]",
+     "type": "array (3,)"
+    },
+    "s2": {
+     "value": "[0.707, 0, 0.707]",
+     "type": "array (3,)"
+    },
+    "s3": {
+     "value": "[0, 0.707, 0.707]",
+     "type": "array (3,)"
+    },
+    "S": {
+     "value": "[[0, 0, 1],\n [0.707, 0, 0.707],\n [0, 0.707, 0.707]]",
+     "type": "array (3, 3)"
+    },
+    "I": {
+     "value": "[0.2, 0.424, 0.424]",
+     "type": "array (3,)"
+    },
+    "g": {
+     "value": "[0.4, 0.4, 0.2]",
+     "type": "array (3,)"
+    },
+    "rho": {
+     "value": "0.6",
+     "type": "float"
+    }
+   },
+   "output": ""
+  },
+  {
+   "line": 11,
+   "variables": {
+    "s1": {
+     "value": "[0, 0, 1]",
+     "type": "array (3,)"
+    },
+    "s2": {
+     "value": "[0.707, 0, 0.707]",
+     "type": "array (3,)"
+    },
+    "s3": {
+     "value": "[0, 0.707, 0.707]",
+     "type": "array (3,)"
+    },
+    "S": {
+     "value": "[[0, 0, 1],\n [0.707, 0, 0.707],\n [0, 0.707, 0.707]]",
+     "type": "array (3, 3)"
+    },
+    "I": {
+     "value": "[0.2, 0.424, 0.424]",
+     "type": "array (3,)"
+    },
+    "g": {
+     "value": "[0.4, 0.4, 0.2]",
+     "type": "array (3,)"
+    },
+    "rho": {
+     "value": "0.6",
+     "type": "float"
+    },
+    "n": {
+     "value": "[0.667, 0.667, 0.333]",
+     "type": "array (3,)"
+    }
+   },
+   "output": ""
+  },
+  {
+   "line": 12,
+   "variables": {
+    "s1": {
+     "value": "[0, 0, 1]",
+     "type": "array (3,)"
+    },
+    "s2": {
+     "value": "[0.707, 0, 0.707]",
+     "type": "array (3,)"
+    },
+    "s3": {
+     "value": "[0, 0.707, 0.707]",
+     "type": "array (3,)"
+    },
+    "S": {
+     "value": "[[0, 0, 1],\n [0.707, 0, 0.707],\n [0, 0.707, 0.707]]",
+     "type": "array (3, 3)"
+    },
+    "I": {
+     "value": "[0.2, 0.424, 0.424]",
+     "type": "array (3,)"
+    },
+    "g": {
+     "value": "[0.4, 0.4, 0.2]",
+     "type": "array (3,)"
+    },
+    "rho": {
+     "value": "0.6",
+     "type": "float"
+    },
+    "n": {
+     "value": "[0.667, 0.667, 0.333]",
+     "type": "array (3,)"
+    }
+   },
+   "output": "rho = 0.6\n"
+  },
+  {
+   "line": 13,
+   "variables": {
+    "s1": {
+     "value": "[0, 0, 1]",
+     "type": "array (3,)"
+    },
+    "s2": {
+     "value": "[0.707, 0, 0.707]",
+     "type": "array (3,)"
+    },
+    "s3": {
+     "value": "[0, 0.707, 0.707]",
+     "type": "array (3,)"
+    },
+    "S": {
+     "value": "[[0, 0, 1],\n [0.707, 0, 0.707],\n [0, 0.707, 0.707]]",
+     "type": "array (3, 3)"
+    },
+    "I": {
+     "value": "[0.2, 0.424, 0.424]",
+     "type": "array (3,)"
+    },
+    "g": {
+     "value": "[0.4, 0.4, 0.2]",
+     "type": "array (3,)"
+    },
+    "rho": {
+     "value": "0.6",
+     "type": "float"
+    },
+    "n": {
+     "value": "[0.667, 0.667, 0.333]",
+     "type": "array (3,)"
+    }
+   },
+   "output": "rho = 0.6\nn = [0.667 0.667 0.333]\n"
+  }
+ ]
+}

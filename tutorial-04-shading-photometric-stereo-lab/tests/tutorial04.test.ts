@@ -147,3 +147,18 @@ void test('worked answer Q6: corner ratio 0.816 without and 0.544 with the 1/d^2
   const below = nearLightBrightness(10, 0);
   closeTo(below.cosine, 1); closeTo(below.withFalloff, 0.01); closeTo(below.angle, 0);
 });
+
+void test('the recorded Python walkthrough reproduces the worksheet Q4 solution', async () => {
+  const { readFile } = await import('node:fs/promises');
+  const trace = JSON.parse(await readFile(new URL('../lib/code-walkthroughs/photometric-stereo.json', import.meta.url), 'utf8')) as { source: string[]; steps: { line: number; variables: Record<string, { value: string }>; output: string }[] };
+  const python = await readFile(new URL('../python/photometric_stereo.py', import.meta.url), 'utf8');
+  assert.deepEqual(trace.source, python.trimEnd().split(/\r?\n/), 'rerun scripts/trace_python.py after editing the Python file');
+  const last = trace.steps.at(-1)!;
+  const expected = solveWorksheetLights([1 / 5, 3 * Math.SQRT2 / 10, 3 * Math.SQRT2 / 10]);
+  const parse = (text: string) => JSON.parse(text) as number[];
+  parse(last.variables.g.value).forEach((value, index) => assert.ok(Math.abs(value - expected.g[index]) < 1e-3));
+  assert.ok(Math.abs(Number(last.variables.rho.value) - expected.albedo) < 1e-3);
+  parse(last.variables.n.value).forEach((value, index) => assert.ok(Math.abs(value - expected.normal![index]) < 1e-3));
+  assert.equal(last.output, 'rho = 0.6\nn = [0.667 0.667 0.333]\n');
+  assert.ok(trace.steps.every((step) => trace.source[step.line - 1].trim().length > 0));
+});

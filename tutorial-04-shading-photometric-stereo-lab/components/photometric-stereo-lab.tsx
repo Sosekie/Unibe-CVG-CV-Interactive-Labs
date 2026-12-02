@@ -3,6 +3,8 @@
 import { useMemo, useState } from 'react';
 import { Slider } from '@/components/ui/slider';
 import { Concept, ConceptGuide, Eq, TryIt } from '@/components/concept-guide';
+import { CodeWalkthrough, type CodeTrace } from '@/components/code-walkthrough';
+import photometricStereoTrace from '@/lib/code-walkthroughs/photometric-stereo.json';
 import { estimatePhotometricStereo, type LightSet, type Vector3 } from '@/lib/photometric';
 
 const lightSets: { id: LightSet; label: string }[] = [
@@ -82,6 +84,10 @@ export function PhotometricStereoLab() {
         </div>
       </div>
       <div className="formula-strip"><div><span>Per-pixel system (slide 15)</span><strong>I = Sg, rows of S = Lₖsₖᵀ, g = ρn</strong></div><div><span>Solve (slides 16-17)</span><strong>g = S⁻¹I, or g = (SᵀS)⁻¹SᵀI for K &gt; 3</strong></div><div><span>Split the factors (slide 16)</span><strong>ρ = ‖g‖ · n = g / ‖g‖</strong></div></div>
+      <section className="code-section" aria-labelledby="stereo-code-title">
+        <div className="code-heading"><p className="section-kicker">THE SAME SOLVE IN PYTHON · WORKSHEET Q4</p><h3 id="stereo-code-title">Run the solution one line at a time</h3><p>This NumPy code solves worksheet Q4, the <strong>Worksheet Q4</strong> preset above. Press <em>Next line</em> to run it step by step: the highlighted line has just run, and the table shows every variable after it. New and changed values are marked.</p></div>
+        <CodeWalkthrough trace={photometricStereoTrace as CodeTrace} fileName="photometric_stereo.py" />
+      </section>
       <ConceptGuide kicker="BACKGROUND · SLIDES 7-8, 14-20, 25" title="What you need for this lab" intro="Photometric stereo is a small linear-algebra problem per pixel. These are the ideas it rests on.">
         <Concept title="Brightness is a dot product" slides="slides 7-8">
           <p>For unit vectors, the dot product is the cosine of the angle between them. A Lambertian point is brightest when its normal points at the light and dark when it faces away. The albedo ρ is the fraction of light the surface reflects; the viewing direction does not enter.</p>
