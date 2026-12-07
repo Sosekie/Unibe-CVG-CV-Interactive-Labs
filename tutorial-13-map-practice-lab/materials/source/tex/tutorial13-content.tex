@@ -1,0 +1,121 @@
+\exercise{Repeated readings}
+A sensor measures the same unknown clean pixel intensity $y$ three times and returns $D=(1,1.5,2)$.
+Assume $X_i=y+\varepsilon_i$ with independent $\varepsilon_i\sim\N(0,0.5^2)$ and prior $Y\sim\N(0,1)$.
+\begin{enumerate}
+  \item Write the likelihood and prior and derive the MAP objective up to terms independent of $y$.
+  \item Solve for the MAP estimate and justify that it minimises the objective.
+  Compare it with the maximum likelihood (ML) estimate and explain the difference.
+\end{enumerate}
+\ifsolutions
+\workedanswer
+\begin{enumerate}
+  \item Given $y$, the readings have independent Gaussian densities centred at $y$.
+  The posterior is proportional to their product times the prior because the evidence $p(D)$ is constant in $y$.
+  \begin{align*}
+    p(D\mid y) &\propto \exp\!\left[-2\sum_{i=1}^3(x_i-y)^2\right],
+       & p(y)&\propto \exp[-y^2/2],\\
+    p(y\mid D)&=\frac{p(D\mid y)p(y)}{p(D)},
+       & E(y)&=2\sum_{i=1}^3(x_i-y)^2+\frac{y^2}{2}.
+  \end{align*}
+  The factor $2$ comes from $1/(2\cdot 0.5^2)$.
+  Taking the negative log changes the product to a sum and turns maximisation into minimisation.
+  \item Differentiate the cost using $\sum_i x_i=4.5$.
+  \[
+    E'(y)=4(3y-4.5)+y=13y-18,
+    \qquad E'(y)=0 \quad\Longrightarrow\quad \map=\frac{18}{13}\approx 1.385.
+  \]
+  Since $E''(y)=13>0$, this is the unique minimum.
+  Minimising the data term alone gives $\ml=4.5/3=1.5$.
+  The prior pulls the estimate towards its mean, zero.
+\end{enumerate}
+\fi
+
+\ifsolutions\clearpage\fi
+\exercise{Readings with unequal reliability}
+Two sensors report $D=(x_1,x_2)=(2,5)$ for the same unknown intensity $y$.
+Their additive errors are independent and Gaussian with mean zero and variances $\sigma_1^2=1$ and $\sigma_2^2=4$ respectively.
+Use the prior $Y\sim\N(1,1)$.
+\begin{enumerate}
+  \item Evaluate the two likelihood densities at the given readings and write the prior density.
+  Substitute them into Bayes' rule to obtain the posterior as an explicit function of $y$, up to a positive constant.
+  \item Take the negative log, then calculate the MAP and ML estimates.
+  Explain which sensor contributes the larger weight to the MAP objective.
+  \item Predict how the MAP estimate changes if the second sensor's noise variance drops from $4$ to $1$.
+  Check your prediction by calculating the new estimate.
+\end{enumerate}
+\ifsolutions
+\workedanswer
+\begin{enumerate}
+  \item The first Gaussian has standard deviation $1$, and the second has standard deviation $2$.
+  Their densities at the observed values and the prior density are
+  \begin{align*}
+    p(x_1=2\mid y)&=\frac{1}{\sqrt{2\pi}}\exp[-(2-y)^2/2],\\
+    p(x_2=5\mid y)&=\frac{1}{2\sqrt{2\pi}}\exp[-(5-y)^2/8],\\
+    p(y)&=\frac{1}{\sqrt{2\pi}}\exp[-(y-1)^2/2].
+  \end{align*}
+  Conditional independence gives $p(D\mid y)=p(x_1=2\mid y)p(x_2=5\mid y)$.
+  Substitute into Bayes' rule to obtain the function to maximise.
+  \begin{align*}
+    p(y\mid D)&=\frac{p(x_1=2\mid y)p(x_2=5\mid y)p(y)}{p(D)}\\
+      &=C\exp\!\left[-\left(\frac{(2-y)^2}{2}+\frac{(5-y)^2}{8}+\frac{(y-1)^2}{2}\right)\right],
+  \end{align*}
+  where $C=1/[2(2\pi)^{3/2}p(D)]$ is positive and independent of $y$.
+  \item The negative log produces the sum in parentheses plus the constant $-\log C$.
+  Drop the constant and differentiate.
+  \begin{align*}
+    E'(y)&=(y-2)+\frac{y-5}{4}+(y-1)=\frac94 y-\frac{17}{4},\\
+    \map&=\frac{17}{9}\approx 1.889, & E''(y)&=\frac94>0.
+  \end{align*}
+  The data-only derivative $(y-2)+(y-5)/4$ gives $\ml=13/5=2.6$.
+  The first squared residual carries four times the weight of the second because its noise variance is one quarter as large.
+  \item Reducing the second variance gives the reading $5$ more weight, so the MAP estimate moves towards $5$.
+  With all three variances equal to $1$, the negative log weights the two readings and prior mean equally.
+  Therefore $\map=(2+5+1)/3=8/3\approx 2.667$.
+\end{enumerate}
+\fi
+
+\ifsolutions\clearpage\fi
+\exercise{A sensor with gain}
+A calibrated sensor produces $X=2y+\varepsilon$ and returns $x=6$.
+Assume $\varepsilon\sim\N(0,1)$ and $Y\sim\N(0,1)$.
+\begin{enumerate}
+  \item Write the conditional distribution of $X$ given $y$ and derive the MAP objective.
+  \item Calculate the MAP estimate and the noiseless reading it predicts.
+  Compare both with the quantities at the ML estimate and explain the difference.
+\end{enumerate}
+\ifsolutions
+\workedanswer
+\begin{enumerate}
+  \item The sensor model gives $X\mid y\sim\N(2y,1)$, so the residual compares the measured $6$ with the predicted $2y$.
+  Bayes' rule and the negative log give the objective
+  \[
+    E(y)=\frac{(6-2y)^2}{2}+\frac{y^2}{2}.
+  \]
+  \item The chain rule supplies the factor $-2$ from differentiating the residual $6-2y$.
+  \[
+    E'(y)=-2(6-2y)+y=5y-12,
+    \qquad \map=\frac{12}{5}=2.4.
+  \]
+  The curvature $E''(y)=5$ is positive, so the estimate is the unique minimiser.
+  At MAP the noiseless reading is $2\cdot 2.4=4.8$.
+  ML minimises only the squared residual, so $\ml=3$ predicts the exact reading $6$.
+  The prior favours a smaller intensity, making the extra data residual worthwhile in the MAP objective.
+\end{enumerate}
+\fi
+
+\exercise{A short comparison with total variation}
+Two intensity profiles go from $0$ to $1$.
+One makes a single jump and the other spreads the same change over $m$ equal increments, with $m>1$.
+Compute the total variation $\sum_i |y_{i+1}-y_i|$ and the sum of squared differences $\sum_i (y_{i+1}-y_i)^2$ for both profiles.
+Which penalty rewards spreading the transition?
+\ifsolutions
+\workedanswer
+The single jump contributes $1$ to each penalty.
+Each increment in the ramp is $1/m$, so
+\[
+  \TV(\text{ramp})=m\frac1m=1,
+  \qquad \sum_i(y_{i+1}-y_i)^2=m\left(\frac1m\right)^2=\frac1m.
+\]
+The squared penalty gets smaller as the change is spread over more pixels.
+TV assigns the same cost to both profiles, so the data term can favour the sharp transition.
+\fi

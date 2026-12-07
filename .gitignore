@@ -24,3 +24,8 @@ tutorial-10-images-to-3d-lab/out/
 !tutorial-12-bayesian-map-lab/dist/
 !tutorial-12-bayesian-map-lab/dist/**
 tutorial-12-bayesian-map-lab/out/
+
+# Tutorial 13 browser source and generated export.
+!tutorial-13-map-practice-lab/dist/
+!tutorial-13-map-practice-lab/dist/**
+tutorial-13-map-practice-lab/out/

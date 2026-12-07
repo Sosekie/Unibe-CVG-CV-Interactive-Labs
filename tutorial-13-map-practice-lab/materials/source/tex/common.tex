@@ -1,0 +1,44 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,enumitem,needspace,xcolor}
+\usepackage[colorlinks=true,linkcolor=black,urlcolor=blue!55!black]{hyperref}
+\newcommand{\sheettitle}{\ifsolutions Worked answers\else Exercise sheet\fi}
+\hypersetup{pdfauthor={Luca Scharr},pdftitle={Tutorial 13 - MAP Estimation in Practice - \sheettitle}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\setlist[enumerate]{label=(\alph*),leftmargin=*,itemsep=0.2em,topsep=0.2em}
+\newcommand{\N}{\mathcal N}
+\newcommand{\map}{\widehat y_{\mathrm{MAP}}}
+\newcommand{\ml}{\widehat y_{\mathrm{ML}}}
+\DeclareMathOperator{\TV}{TV}
+\newcounter{exercise}
+\newcommand{\exercise}[1]{%
+  \Needspace{5\baselineskip}\par\addvspace{0.9em}%
+  \refstepcounter{exercise}%
+  {\large\bfseries \theexercise.\ #1\par}%
+  \nobreak\smallskip
+}
+\newcommand{\workedanswer}{\par\addvspace{0.55em}\textbf{Worked answer}\par\nobreak}
+\begin{document}
+\begin{center}
+{\Large\bfseries Tutorial 13 - MAP Estimation in Practice}\par
+\vspace{1mm}
+{\large \sheettitle}\par
+\vspace{1mm}
+Luca Scharr\par
+Computer Vision 2026, University of Bern
+\par
+\href{https://sosekie.github.io/Unibe-CVG-CV-Interactive-Labs/tutorial-13/}{Open the interactive Tutorial 13}
+\end{center}
+\ifsolutions
+Each question is reproduced before its worked answer.
+The notation $\N(\mu,v)$ uses variance $v$.
+\else
+Write down the measurement model and prior before taking the negative log.
+Show how you obtain the estimate and justify that it minimises your objective.
+The notation $\N(\mu,v)$ uses variance $v$.
+\fi
+
+\input{tutorial13-content.tex}
+\end{document}

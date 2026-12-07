@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Three worked MAP estimation problems and a short introduction to total variation for the University of Bern Computer Vision course.">
+  <title>Tutorial 13 - MAP Estimation in Practice</title>
+  <link rel="stylesheet" href="course.css">
+  <link rel="stylesheet" href="style.css?v=map-steps">
+  <script src="app.js?v=weighted-posterior" defer></script>
+</head>
+<body>
+  <a class="skip" href="#lab">Skip to the exercise</a>
+  <header>
+    <a class="brand" href="#top"><span class="mark" aria-hidden="true">◉</span><span><small>UNIVERSITY OF BERN · COMPUTER VISION</small><b>MAP Estimation in Practice</b></span></a>
+    <div class="unibe"><strong>uni<span>be</span></strong><div>UNIVERSITY OF BERN<br>Computer Vision Group</div></div>
+  </header>
+  <main id="top">
+    <div class="intro">
+      <p class="eyebrow">COMPUTER VISION · TUTORIAL 13</p>
+      <h1>Practise deriving a MAP estimate</h1>
+      <p>Work through three estimation problems. Start with repeated measurements, then handle different noise levels and a sensor that scales the signal.</p>
+    </div>
+    <details class="recap">
+      <summary>Recap the method from Tutorial 12</summary>
+      <ol>
+        <li><strong>Identify the unknown and the data.</strong> Write how a clean value <var>y</var> produces the measured data <var>D</var>.</li>
+        <li><strong>Write the likelihood and prior.</strong> Independent errors give a product of measurement densities.</li>
+        <li><strong>Find the posterior mode.</strong> Bayes’ rule gives <span class="notation">p(y | D) = p(D | y)p(y) / p(D)</span>. The evidence <span class="notation">p(D)</span> is constant in <var>y</var>.</li>
+        <li><strong>Minimise the energy.</strong> Take <span class="notation">E(y) = −log p(D | y) − log p(y)</span> up to an additive constant. For a convex quadratic, set <span class="notation">E′(y) = 0</span> and check the curvature.</li>
+      </ol>
+      <p><a href="https://sosekie.github.io/Unibe-CVG-CV-Interactive-Labs/tutorial-12/">Review Tutorial 12</a></p>
+    </details>
+    <div class="materials-links">
+      <a href="materials/tutorial_13.pdf">Exercise sheet (PDF)</a>
+      <a href="materials/tutorial_13_solution.pdf">Worked answers (PDF)</a>
+    </div>
+    <nav id="nav" aria-label="Tutorial exercises">
+      <a href="#readings">Worked MAP example</a>
+      <a href="#reliability">Unequal reliability</a>
+      <a href="#sensor">Sensor gain</a>
+      <a href="#tv">TV at an edge</a>
+    </nav>
+    <section id="lab" tabindex="-1" aria-label="Selected exercise"><noscript>Enable JavaScript to use the exercises and plots.</noscript></section>
+    <footer><p>Luca Scharr · Computer Vision 2026</p><p>UNIVERSITY OF BERN · COMPUTER VISION GROUP</p></footer>
+  </main>
+</body>
+</html>

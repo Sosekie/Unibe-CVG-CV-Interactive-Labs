@@ -20,6 +20,7 @@ To use the tutorials in your browser with nothing to install, open the [course w
 | Tutorial 10 | [From Images to 3D](tutorial-10-images-to-3d-lab/) | Single-view ambiguity, SfM, representations, evaluation |
 | Tutorial 11 | [From Images to Depth](tutorial-11-monocular-depth-lab/) | Monocular depth, Depth Anything V2, Depth Pro, MoGe-2 |
 | Tutorial 12 | [Bayesian Estimation and MAP](tutorial-12-bayesian-map-lab/) | Likelihood, posterior inference, total variation |
+| Tutorial 13 | [MAP Estimation in Practice](tutorial-13-map-practice-lab/) | Repeated measurements, unequal noise, sensor gain |
 
 `site/` contains the course website and `api/` the small server that stores votes and released answers.
 
@@ -35,6 +36,7 @@ To use the tutorials in your browser with nothing to install, open the [course w
 | Tutorial 10 | [Tutorial PDF](tutorial-10-images-to-3d-lab/materials/tutorial_10.pdf) | [Solution PDF](tutorial-10-images-to-3d-lab/materials/tutorial_10_solution.pdf) |
 | Tutorial 11 | [Tutorial PDF](tutorial-11-monocular-depth-lab/materials/tutorial_11.pdf) | [Solution PDF](tutorial-11-monocular-depth-lab/materials/tutorial_11_solution.pdf) |
 | Tutorial 12 | [Tutorial PDF](tutorial-12-bayesian-map-lab/materials/tutorial_12.pdf) | [Solution PDF](tutorial-12-bayesian-map-lab/materials/tutorial_12_solution.pdf) |
+| Tutorial 13 | [Tutorial PDF](tutorial-13-map-practice-lab/materials/tutorial_13.pdf) | [Solution PDF](tutorial-13-map-practice-lab/materials/tutorial_13_solution.pdf) |
 
 The solution PDFs are intended for use after the tutorial discussion.
 
@@ -91,6 +93,7 @@ Um die Tutorials ohne Installation im Browser zu nutzen, öffne die [Kurswebseit
 | Tutorial 10 | [From Images to 3D](tutorial-10-images-to-3d-lab/) | Einzelbild, SfM, Repräsentationen, Auswertung |
 | Tutorial 11 | [From Images to Depth](tutorial-11-monocular-depth-lab/) | Monokulare Tiefenschätzung, Depth Anything V2, Depth Pro, MoGe-2 |
 | Tutorial 12 | [Bayes-Schätzung und MAP](tutorial-12-bayesian-map-lab/) | Likelihood, Posterior, totale Variation |
+| Tutorial 13 | [MAP-Schätzung in der Praxis](tutorial-13-map-practice-lab/) | Wiederholte Messungen, ungleiches Rauschen, Sensorverstärkung |
 
 `site/` enthält die Kurswebseite, `api/` den kleinen Server für Abstimmungen und veröffentlichte Antworten.
 
@@ -106,6 +109,7 @@ Um die Tutorials ohne Installation im Browser zu nutzen, öffne die [Kurswebseit
 | Tutorial 10 | [Tutorial PDF](tutorial-10-images-to-3d-lab/materials/tutorial_10.pdf) | [Solution PDF](tutorial-10-images-to-3d-lab/materials/tutorial_10_solution.pdf) |
 | Tutorial 11 | [Tutorial PDF](tutorial-11-monocular-depth-lab/materials/tutorial_11.pdf) | [Solution PDF](tutorial-11-monocular-depth-lab/materials/tutorial_11_solution.pdf) |
 | Tutorial 12 | [Tutorial-PDF](tutorial-12-bayesian-map-lab/materials/tutorial_12.pdf) | [Lösungs-PDF](tutorial-12-bayesian-map-lab/materials/tutorial_12_solution.pdf) |
+| Tutorial 13 | [Tutorial-PDF](tutorial-13-map-practice-lab/materials/tutorial_13.pdf) | [Lösungs-PDF](tutorial-13-map-practice-lab/materials/tutorial_13_solution.pdf) |
 
 Die Lösungs-PDFs sind für die Verwendung nach der Besprechung im Tutorial vorgesehen.
 
@@ -162,6 +166,7 @@ Ein Konto ist nicht erforderlich. Abstimmungen und veröffentlichte Antworten ko
 | Tutorial 10 | [From Images to 3D](tutorial-10-images-to-3d-lab/) | 单视图重建、运动恢复结构与评估 |
 | Tutorial 11 | [From Images to Depth](tutorial-11-monocular-depth-lab/) | 单目深度估计、Depth Anything V2、Depth Pro、MoGe-2 |
 | Tutorial 12 | [贝叶斯估计与 MAP](tutorial-12-bayesian-map-lab/) | 似然、后验推断、全变差 |
+| Tutorial 13 | [MAP 估计实践](tutorial-13-map-practice-lab/) | 重复测量、不同噪声水平、传感器增益 |
 
 `site/` 是课程网站，`api/` 是保存投票和答案发布状态的小型服务器。
 
@@ -177,6 +182,7 @@ Ein Konto ist nicht erforderlich. Abstimmungen und veröffentlichte Antworten ko
 | Tutorial 10 | [Tutorial PDF](tutorial-10-images-to-3d-lab/materials/tutorial_10.pdf) | [Solution PDF](tutorial-10-images-to-3d-lab/materials/tutorial_10_solution.pdf) |
 | Tutorial 11 | [Tutorial PDF](tutorial-11-monocular-depth-lab/materials/tutorial_11.pdf) | [Solution PDF](tutorial-11-monocular-depth-lab/materials/tutorial_11_solution.pdf) |
 | Tutorial 12 | [习题 PDF](tutorial-12-bayesian-map-lab/materials/tutorial_12.pdf) | [解答 PDF](tutorial-12-bayesian-map-lab/materials/tutorial_12_solution.pdf) |
+| Tutorial 13 | [习题 PDF](tutorial-13-map-practice-lab/materials/tutorial_13.pdf) | [解答 PDF](tutorial-13-map-practice-lab/materials/tutorial_13_solution.pdf) |
 
 解答 PDF 建议在课堂讨论结束后查看。
 

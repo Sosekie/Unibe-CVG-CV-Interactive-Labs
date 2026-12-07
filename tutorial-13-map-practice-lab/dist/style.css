@@ -1,0 +1,71 @@
+:root { --data-ink: #92521e; --prior-ink: #6b508a; --total-ink: #116886; }
+.intro { padding-bottom: .8rem; }
+.intro h1 { max-width: 22ch; }
+.recap { background: #f8fbfd; border: 1px solid #ccdee9; padding: .8rem 1rem; margin-bottom: 1.1rem; }
+summary { cursor: pointer; font-weight: 700; color: #14688e; }
+.recap ol { padding-left: 1.3rem; }
+.recap li + li, .solution li + li { margin-top: .45rem; }
+.recap p, .solution p:last-child { margin-bottom: 0; }
+#nav { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+#nav a { display: block; padding: .85rem 1.05rem; background: #f8fbfd; text-decoration: none; color: #365c77; font-weight: 700; border-bottom: 3px solid transparent; }
+#nav a[aria-current="step"] { color: #15364e; background: white; border-color: #1888b3; }
+#nav a:focus-visible, summary:focus-visible { outline: 3px solid #ff9c42; outline-offset: -3px; }
+.section-head { display: block; margin-bottom: 1rem; }
+.section-head > div { max-width: 85ch; }
+.exercise { border-left: 3px solid #2588ae; background: #eef6fa; padding: 1rem 1.2rem; margin-bottom: 1.25rem; }
+.exercise h3 { margin: 0 0 .5rem; }
+.exercise p { margin: .4rem 0 .65rem; }
+.approach strong { color: #256781; margin-right: .3rem; }
+.solution { border-top: 1px solid #cddfea; padding-top: .7rem; margin-top: .8rem; }
+.solution ol { margin: .6rem 0; padding-left: 1.3rem; }
+.solution .math { background: #fff; margin-top: .35rem; }
+.notation, .math { font-family: Georgia, 'Times New Roman', serif; }
+.math { background: #f2f8fb; border-left: 3px solid #79b8d0; padding: .65rem .85rem; font-size: 1.05rem; overflow-wrap: anywhere; }
+.math div + div { margin-top: .2rem; }
+.math sup, .math sub { font-size: .72em; }
+.plot-card { margin: 0 0 .7rem; padding: .8rem; border: 1px solid #d4e4ed; min-width: 0; }
+.plot-card h3 { margin-bottom: .5rem; }
+.plot-card svg { display: block; background: #f6fafc; width: 100%; height: auto; }
+.plot-card figcaption { font-size: .85rem; color: #4e6d82; margin-top: .5rem; }
+.plot-card text { fill: #274963; font: 12px Arial, sans-serif; }
+.key { display: flex; flex-wrap: wrap; gap: .35rem 1.2rem; color: #365b73; font-size: .85rem; margin: .6rem 0; }
+.key span::before { content: ''; display: inline-block; width: 1rem; border-top: 3px solid var(--c); margin-right: .4rem; vertical-align: middle; }
+.key .dashed::before { border-top-style: dashed; }
+.readout { margin-bottom: .7rem; }
+.readout > div { min-width: 0; }
+.readout span { font-size: .85rem; }
+.controls button { width: 100%; margin-top: .5rem; }
+.controls .secondary { background: white; }
+.controls label { margin: .75rem 0; }
+.controls output { text-align: right; flex-shrink: 0; }
+.controls .data-control output { color: var(--data-ink); }
+.controls .prior-control output { color: var(--prior-ink); }
+.data-control input { accent-color: var(--data-ink); }
+.prior-control input { accent-color: var(--prior-ink); }
+.data-text { color: var(--data-ink); }
+.prior-text { color: var(--prior-ink); }
+.total-text { color: var(--total-ink); }
+.mini-table { width: 100%; border-collapse: collapse; margin: .65rem 0; font-variant-numeric: tabular-nums; font-size: .9rem; }
+.mini-table th, .mini-table td { border: 1px solid #d3e3ec; padding: .42rem .55rem; text-align: left; }
+.mini-table thead th { background: #eff6fa; }
+.controls .data-hint { color: var(--data-ink); }
+.estimates { margin-top: .75rem; }
+[hidden] { display: none !important; }
+@media(max-width: 750px) { #nav { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media(max-width: 450px) { #nav a { padding: .7rem; font-size: .9rem; } }
+
+.derivation { padding: 1rem 1.2rem; border: 1px solid #cddfea; background: #f3f8fb; margin-bottom: 1.25rem; }
+.derivation h3 { margin: 0 0 .7rem; color: #164d6b; }
+.derivation ol { margin: 0 0 .9rem; padding-left: 1.55rem; }
+.derivation li { padding-left: .2rem; }
+.derivation li + li { margin-top: .55rem; }
+.derivation li::marker { color: #286682; font-weight: 700; }
+.derivation details { background: white; border: 1px solid #d5e5ec; padding: .65rem .85rem; }
+.derivation p { margin: .55rem 0; }
+.derivation p:last-child { margin-bottom: 0; }
+.derivation .math { margin-top: .55rem; }
+#estimate-lab:focus { outline: 2px solid #81afc3; outline-offset: .3rem; }
+
+.materials-links { display: flex; flex-wrap: wrap; gap: .55rem 1rem; margin: 0 0 1rem; }
+.materials-links a { font-weight: 700; color: #14688e; text-underline-offset: .18em; }
+.materials-links a:focus-visible { outline: 3px solid #ff9c42; outline-offset: 3px; }

@@ -1,0 +1,12 @@
+{
+  "name": "tutorial-13-map-practice-lab",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {"node": ">=22.13.0"},
+  "scripts": {
+    "dev": "npm run build && python3 -m http.server 4173 --bind 127.0.0.1 --directory out",
+    "test": "node --test tests/*.test.mjs",
+    "build": "node scripts/export-site.mjs"
+  }
+}
